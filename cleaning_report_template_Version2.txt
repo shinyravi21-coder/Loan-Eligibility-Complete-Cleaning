@@ -1,0 +1,56 @@
+CLEANING REPORT — template
+
+Dataset: Loan_Data.csv
+Date:
+Script: clean_and_model_loan_data.py
+
+1. Original rows: 
+2. Exact duplicates dropped: 
+3. Rows dropped due to missing target (Loan_Status): 
+4. Rows after dropping target-missing: 
+
+5. Columns processed:
+   - Dropped: Loan_ID (if present)
+   - Converted: Dependents ('3+' -> 3), numeric coercions for ApplicantIncome, CoapplicantIncome, LoanAmount, Loan_Amount_Term, Credit_History
+   - Categorical trimming/normalization applied
+
+6. Missing values (before imputation) — top columns:
+   - (list)
+
+7. Outlier removal (IQR on training set):
+   - Numeric columns considered: (list)
+   - Rows removed per column: (dict)
+   - Total training rows removed: 
+
+8. Imputation:
+   - Numeric: median (list per-column medians)
+   - Categorical: mode (list per-column modes)
+
+9. Final train/test sizes:
+   - Train (after outlier removal): 
+   - Test (held-out): 
+
+10. Class balance:
+   - Original (counts): 
+   - Train (after cleaning): 
+   - Test: 
+
+11. Modeling:
+   - Models tried and key CV results (ROC AUC):
+     - LogisticRegression: mean ± std
+     - RandomForest (best params): params, CV score
+   - Chosen model: 
+   - Test set metrics: Accuracy, Precision, Recall, F1, ROC AUC
+
+12. Artifacts:
+   - cleaned_train.csv
+   - cleaned_test.csv
+   - cleaning_report.txt
+   - final_model_pipeline.joblib
+   - confusion_matrix.png
+   - roc_curve.png
+
+13. Notes & Recommendations:
+   - If >20% rows removed by outlier rule, consider winsorizing instead of removing.
+   - If classes imbalanced, consider SMOTE or class-weighted models.
+   - Consider domain-driven feature engineering (e.g., income ratios, log-transform LoanAmount).
